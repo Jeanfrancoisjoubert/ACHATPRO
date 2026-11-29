@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -86,6 +86,32 @@ button {
   margin-top: 20px;
   font-size: 14px;
 }
+.phone-group {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.phone-group input {
+  flex: 1;
+  min-width: 0;
+}
+.phone-prefix {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  padding: 10px;
+  margin-top: 7px;
+  background: var(--light);
+  border: 1px solid #ccd8d1;
+  border-radius: 7px;
+  font-weight: bold;
+}
+.help {
+  font-size: 12px;
+  margin-top: 8px;
+  color: #52665d;
+}
 footer {
   text-align: center;
   padding: 25px;
@@ -112,13 +138,11 @@ footer {
 Se connecter
 </button>
 
-<button class="outline"
-onclick="registerAs('customer')">
+<button class="outline" onclick="registerAs('customer')">
 Créer un compte client
 </button>
 
-<button class="gold"
-onclick="registerAs('vendor')">
+<button class="gold" onclick="registerAs('vendor')">
 Devenir vendeur
 </button>
 </section>
@@ -127,23 +151,19 @@ Devenir vendeur
 <h2>Connexion</h2>
 <form>
 <label>Adresse e-mail</label>
-<input type="email" required>
+<input type="email" autocomplete="email" required>
 
 <label>Mot de passe</label>
-<input type="password" required>
+<input type="password" autocomplete="current-password" required>
 
-<button type="submit">
-Se connecter
-</button>
+<button type="submit">Se connecter</button>
 </form>
 
-<button class="outline"
-onclick="openPanel('reset')">
+<button class="outline" onclick="openPanel('reset')">
 Mot de passe oublié
 </button>
 
-<button class="outline"
-onclick="openPanel('welcome')">
+<button class="outline" onclick="openPanel('welcome')">
 Retour
 </button>
 </section>
@@ -151,26 +171,39 @@ Retour
 <section id="register" class="hidden">
 <h2 id="registerTitle">Inscription</h2>
 
-<form>
-<label>Nom complet</label>
-<input type="text" required>
+<form id="registerForm">
 
-<label>Adresse e-mail</label>
-<input type="email" required>
+<label for="fullName">Nom complet</label>
+<input id="fullName" type="text" autocomplete="name" required>
 
-<label>Téléphone</label>
-<input type="tel" required>
+<label for="email">Adresse e-mail</label>
+<input id="email" type="email" autocomplete="email" required>
 
-<label>Pays</label>
-<select required>
+<label for="countrySearch">Rechercher votre pays</label>
+<input id="countrySearch" type="search"
+placeholder="Nom du pays ou indicatif..."
+autocomplete="off">
+
+<label for="country">Pays de résidence</label>
+<select id="country" required>
 <option value="">Choisir votre pays</option>
-<option>Haïti</option>
-<option>États-Unis</option>
-<option>Canada</option>
-<option>France</option>
-<option>République dominicaine</option>
-<option>Autre</option>
 </select>
+
+<p class="help" id="countryCount"></p>
+
+<label for="phone">Téléphone</label>
+<div class="phone-group">
+<span class="phone-prefix" id="phonePrefix">🌐 +</span>
+<input id="phone" type="tel"
+inputmode="tel"
+autocomplete="tel-national"
+placeholder="Numéro national"
+required>
+</div>
+
+<p class="help" id="phonePreview" aria-live="polite">
+Sélectionnez votre pays.
+</p>
 
 <div id="vendorFields" class="hidden">
 
@@ -212,21 +245,20 @@ une vérification et une approbation.
 
 </div>
 
-<label>Mot de passe</label>
+<label for="password">Mot de passe</label>
 <input id="password" type="password"
+autocomplete="new-password"
 minlength="8" required>
 
-<label>Confirmer le mot de passe</label>
-<input id="confirmPassword"
-type="password" minlength="8" required>
+<label for="confirmPassword">Confirmer le mot de passe</label>
+<input id="confirmPassword" type="password"
+autocomplete="new-password"
+minlength="8" required>
 
-<button type="submit">
-Créer mon compte
-</button>
+<button type="submit">Créer mon compte</button>
 </form>
 
-<button class="outline"
-onclick="openPanel('welcome')">
+<button class="outline" onclick="openPanel('welcome')">
 Retour
 </button>
 </section>
@@ -243,8 +275,7 @@ Envoyer un lien de récupération
 </button>
 </form>
 
-<button class="outline"
-onclick="openPanel('login')">
+<button class="outline" onclick="openPanel('login')">
 Retour
 </button>
 </section>
@@ -262,8 +293,7 @@ Vérifier mon compte
 </button>
 </form>
 
-<button class="outline"
-onclick="openPanel('welcome')">
+<button class="outline" onclick="openPanel('welcome')">
 Retour
 </button>
 </section>
@@ -285,6 +315,146 @@ Marché International du Shopping
 </footer>
 
 <script>
+const dialingCodes = `
+AD:376 AE:971 AF:93 AG:1 AI:1 AL:355 AM:374
+AO:244 AQ:672 AR:54 AS:1 AT:43 AU:61 AW:297
+AX:358 AZ:994 BA:387 BB:1 BD:880 BE:32 BF:226
+BG:359 BH:973 BI:257 BJ:229 BL:590 BM:1 BN:673
+BO:591 BQ:599 BR:55 BS:1 BT:975 BW:267 BY:375
+BZ:501 CA:1 CC:61 CD:243 CF:236 CG:242 CH:41
+CI:225 CK:682 CL:56 CM:237 CN:86 CO:57 CR:506
+CU:53 CV:238 CW:599 CX:61 CY:357 CZ:420 DE:49
+DJ:253 DK:45 DM:1 DO:1 DZ:213 EC:593 EE:372
+EG:20 EH:212 ER:291 ES:34 ET:251 FI:358 FJ:679
+FK:500 FM:691 FO:298 FR:33 GA:241 GB:44 GD:1
+GE:995 GF:594 GG:44 GH:233 GI:350 GL:299
+GM:220 GN:224 GP:590 GQ:240 GR:30 GT:502
+GU:1 GW:245 GY:592 HK:852 HN:504 HR:385
+HT:509 HU:36 ID:62 IE:353 IL:972 IM:44
+IN:91 IO:246 IQ:964 IR:98 IS:354 IT:39 JE:44
+JM:1 JO:962 JP:81 KE:254 KG:996 KH:855
+KI:686 KM:269 KN:1 KP:850 KR:82 KW:965
+KY:1 KZ:7 LA:856 LB:961 LC:1 LI:423 LK:94
+LR:231 LS:266 LT:370 LU:352 LV:371 LY:218
+MA:212 MC:377 MD:373 ME:382 MF:590 MG:261
+MH:692 MK:389 ML:223 MM:95 MN:976 MO:853
+MP:1 MQ:596 MR:222 MS:1 MT:356 MU:230
+MV:960 MW:265 MX:52 MY:60 MZ:258 NA:264
+NC:687 NE:227 NF:672 NG:234 NI:505 NL:31
+NO:47 NP:977 NR:674 NU:683 NZ:64 OM:968
+PA:507 PE:51 PF:689 PG:675 PH:63 PK:92
+PL:48 PM:508 PN:64 PR:1 PS:970 PT:351
+PW:680 PY:595 QA:974 RE:262 RO:40 RS:381
+RU:7 RW:250 SA:966 SB:677 SC:248 SD:249
+SE:46 SG:65 SH:290 SI:386 SJ:47 SK:421
+SL:232 SM:378 SN:221 SO:252 SR:597 SS:211
+ST:239 SV:503 SX:1 SY:963 SZ:268 TC:1
+TD:235 TG:228 TH:66 TJ:992 TK:690 TL:670
+TM:993 TN:216 TO:676 TR:90 TT:1 TV:688
+TW:886 TZ:255 UA:380 UG:256 US:1 UY:598
+UZ:998 VA:39 VC:1 VE:58 VG:1 VI:1 VN:84
+VU:678 WF:681 WS:685 XK:383 YE:967
+YT:262 ZA:27 ZM:260 ZW:263 AC:247 TA:290
+`.trim().split(/\s+/);
+
+const regionNames = new Intl.DisplayNames(
+  ["fr"], { type: "region" }
+);
+
+function flagEmoji(code) {
+  return String.fromCodePoint(
+    ...code.split("").map(
+      char => 127397 + char.charCodeAt(0)
+    )
+  );
+}
+
+const countries = dialingCodes.map(entry => {
+  const [code, dial] = entry.split(":");
+  return {
+    code,
+    name: regionNames.of(code),
+    flag: flagEmoji(code),
+    dial: "+" + dial
+  };
+}).sort((a, b) =>
+  a.name.localeCompare(b.name, "fr")
+);
+
+const countrySelect = document.getElementById("country");
+const countrySearch = document.getElementById("countrySearch");
+const phoneInput = document.getElementById("phone");
+const phonePrefix = document.getElementById("phonePrefix");
+const phonePreview = document.getElementById("phonePreview");
+
+function normalizeText(value) {
+  return value.normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function renderCountries(query = "") {
+  const previous = countrySelect.value;
+  const search = normalizeText(query.trim());
+
+  const filtered = countries.filter(country =>
+    normalizeText(country.name).includes(search) ||
+    country.code.toLowerCase().includes(search) ||
+    country.dial.includes(search)
+  );
+
+  countrySelect.replaceChildren(
+    new Option("Choisir votre pays", "")
+  );
+
+  filtered.forEach(country => {
+    countrySelect.add(new Option(
+      `${country.flag} ${country.name} (${country.dial})`,
+      country.code
+    ));
+  });
+
+  if (filtered.some(country => country.code === previous)) {
+    countrySelect.value = previous;
+  }
+
+  document.getElementById("countryCount").textContent =
+    `${filtered.length} pays et territoires disponibles dans la liste.`;
+
+  updatePhone();
+}
+
+function updatePhone() {
+  const selected = countries.find(
+    country => country.code === countrySelect.value
+  );
+
+  if (!selected) {
+    phonePrefix.textContent = "🌐 +";
+    phonePreview.textContent = "Sélectionnez votre pays.";
+    return;
+  }
+
+  phonePrefix.textContent =
+    `${selected.flag} ${selected.dial}`;
+
+  const nationalNumber =
+    phoneInput.value.replace(/\D/g, "");
+
+  phonePreview.textContent =
+    `Indicatif : ${selected.dial}` +
+    (nationalNumber ? ` | Numéro saisi : ${nationalNumber}` : "");
+}
+
+countrySearch.addEventListener("input", () => {
+  renderCountries(countrySearch.value);
+});
+
+countrySelect.addEventListener("change", updatePhone);
+phoneInput.addEventListener("input", updatePhone);
+
+renderCountries();
+
 function openPanel(id) {
   document.querySelectorAll("main section")
     .forEach(section => {
@@ -341,4 +511,3 @@ document.querySelectorAll("form")
 
 </body>
 </html>
-
