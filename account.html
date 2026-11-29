@@ -1,0 +1,344 @@
+ 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon compte | ACHATPRO</title>
+<style>
+:root {
+  --green: #073b35;
+  --green2: #087b50;
+  --gold: #d6a83f;
+  --light: #f4f7f5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--green);
+}
+header {
+  background: var(--green);
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+header span { color: var(--gold); }
+header a { color: white; }
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 15px;
+}
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #00000010;
+}
+h2 { text-align: center; }
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 15px;
+}
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 7px;
+  border: 1px solid #ccd8d1;
+  border-radius: 7px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--green2);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.gold {
+  background: var(--gold);
+  color: var(--green);
+}
+.outline {
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+.hidden { display: none; }
+.plan {
+  border: 1px solid #ccd8d1;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 12px;
+}
+.notice {
+  background: #fff8e7;
+  border-left: 4px solid var(--gold);
+  padding: 14px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ACHAT<span>PRO</span></h1>
+<p>Votre espace personnel</p>
+<a href="index.html">Retour à l'accueil</a>
+</header>
+
+<main class="container">
+<div class="panel">
+
+<section id="welcome">
+<h2>Bienvenue sur ACHATPRO</h2>
+<p>Choisissez votre espace.</p>
+
+<button onclick="openPanel('login')">
+Se connecter
+</button>
+
+<button class="outline"
+onclick="registerAs('customer')">
+Créer un compte client
+</button>
+
+<button class="gold"
+onclick="registerAs('vendor')">
+Devenir vendeur
+</button>
+</section>
+
+<section id="login" class="hidden">
+<h2>Connexion</h2>
+<form>
+<label>Adresse e-mail</label>
+<input type="email" required>
+
+<label>Mot de passe</label>
+<input type="password" required>
+
+<button type="submit">
+Se connecter
+</button>
+</form>
+
+<button class="outline"
+onclick="openPanel('reset')">
+Mot de passe oublié
+</button>
+
+<button class="outline"
+onclick="openPanel('welcome')">
+Retour
+</button>
+</section>
+
+<section id="register" class="hidden">
+<h2 id="registerTitle">Inscription</h2>
+
+<form>
+<label>Nom complet</label>
+<input type="text" required>
+
+<label>Adresse e-mail</label>
+<input type="email" required>
+
+<label>Téléphone</label>
+<input type="tel" required>
+
+<label>Pays</label>
+<select required>
+<option value="">Choisir votre pays</option>
+<option>Haïti</option>
+<option>États-Unis</option>
+<option>Canada</option>
+<option>France</option>
+<option>République dominicaine</option>
+<option>Autre</option>
+</select>
+
+<div id="vendorFields" class="hidden">
+
+<label>Nom commercial</label>
+<input id="businessName" type="text">
+
+<label>Catégorie commerciale</label>
+<select id="businessCategory">
+<option>Mode</option>
+<option>Technologie</option>
+<option>Maison</option>
+<option>Beauté</option>
+<option>Autres</option>
+</select>
+
+<h3>Choisissez votre abonnement</h3>
+
+<div class="plan">
+<strong>FREE - Gratuit</strong>
+<p>Publication de 20 produits maximum.</p>
+</div>
+
+<div class="plan">
+<strong>PRO - 14,99 USD / mois</strong>
+<p>Publication illimitée de produits.</p>
+</div>
+
+<label>Abonnement</label>
+<select id="subscription">
+<option value="FREE">FREE</option>
+<option value="PRO">PRO</option>
+</select>
+
+<div class="notice">
+Commission ACHATPRO : 10 %.
+L'activation du compte vendeur nécessite
+une vérification et une approbation.
+</div>
+
+</div>
+
+<label>Mot de passe</label>
+<input id="password" type="password"
+minlength="8" required>
+
+<label>Confirmer le mot de passe</label>
+<input id="confirmPassword"
+type="password" minlength="8" required>
+
+<button type="submit">
+Créer mon compte
+</button>
+</form>
+
+<button class="outline"
+onclick="openPanel('welcome')">
+Retour
+</button>
+</section>
+
+<section id="reset" class="hidden">
+<h2>Réinitialisation du mot de passe</h2>
+
+<form>
+<label>Adresse e-mail</label>
+<input type="email" required>
+
+<button type="submit">
+Envoyer un lien de récupération
+</button>
+</form>
+
+<button class="outline"
+onclick="openPanel('login')">
+Retour
+</button>
+</section>
+
+<section id="verification" class="hidden">
+<h2>Vérification de votre e-mail</h2>
+
+<form>
+<label>Code de vérification</label>
+<input type="text" inputmode="numeric"
+maxlength="6" pattern="[0-9]{6}" required>
+
+<button type="submit">
+Vérifier mon compte
+</button>
+</form>
+
+<button class="outline"
+onclick="openPanel('welcome')">
+Retour
+</button>
+</section>
+
+<div class="notice" id="status" role="status">
+Interface de préparation.
+Les inscriptions, connexions, abonnements
+et vérifications seront activés après
+connexion sécurisée au serveur ACHATPRO.
+Aucune donnée personnelle n'est envoyée.
+</div>
+
+</div>
+</main>
+
+<footer>
+© 2026 ACHATPRO |
+Marché International du Shopping
+</footer>
+
+<script>
+function openPanel(id) {
+  document.querySelectorAll("main section")
+    .forEach(section => {
+      section.classList.add("hidden");
+    });
+
+  document.getElementById(id)
+    .classList.remove("hidden");
+}
+
+function registerAs(role) {
+  const vendor = role === "vendor";
+
+  document.getElementById("registerTitle")
+    .textContent = vendor
+    ? "Inscription vendeur"
+    : "Inscription client";
+
+  document.getElementById("vendorFields")
+    .classList.toggle("hidden", !vendor);
+
+  document.getElementById("businessName")
+    .required = vendor;
+
+  openPanel("register");
+}
+
+document.querySelectorAll("form")
+  .forEach(form => {
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const password =
+        document.getElementById("password");
+
+      const confirmation =
+        document.getElementById("confirmPassword");
+
+      if (form.closest("#register") &&
+          password.value !== confirmation.value) {
+        alert("Les mots de passe ne correspondent pas.");
+        return;
+      }
+
+      document.getElementById("status")
+        .textContent =
+        "Service non connecté. Aucune donnée envoyée, aucun compte créé.";
+
+      form.querySelectorAll('input[type="password"]')
+        .forEach(input => input.value = "");
+    });
+  });
+</script>
+
+</body>
+</html>
+
