@@ -10,3 +10,7 @@ enabled = true
 [[r2_buckets]]
 binding = "PRODUCTS_BUCKET"
 bucket_name = "achatpro-products"
+[[d1_databases]]
+binding = "DB"
+database_name = "achatpro-db"
+database_id = "8c1a58a9-696c-48f1-a602-17ed0e84ed36"
