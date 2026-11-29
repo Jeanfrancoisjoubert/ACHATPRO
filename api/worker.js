@@ -11,7 +11,22 @@ export default {
         status: "online"
       });
     }
+    if (request.method === "GET" &&
+        url.pathname === "/db-check") {
+      try {
+        await env.DB.prepare("SELECT 1").first();
 
+        return Response.json({
+          success: true,
+          database: "Connected"
+        });
+      } catch {
+        return Response.json({
+          success: false,
+          database: "Unavailable"
+        }, { status: 503 });
+      }
+    }
     return Response.json({
       success: false,
       message: "Route not found"
