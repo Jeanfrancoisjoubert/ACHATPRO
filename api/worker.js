@@ -27,7 +27,14 @@ export default {
         }, { status: 503 });
       }
     }
-    return Response.json({
+    if (request.method === "POST" &&
+    url.pathname === "/api/auth/register") {
+  return Response.json({
+    success: true,
+    service: "ACHATPRO Registration",
+    status: "ready_for_configuration"
+  });
+    }return Response.json({
       success: false,
       message: "Route not found"
     }, { status: 404 });
