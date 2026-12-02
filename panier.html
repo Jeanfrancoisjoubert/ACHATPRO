@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Votre panier ACHATPRO - Marché International du Shopping">
+<title>Mon panier | ACHATPRO</title>
+
+<style>
+:root {
+  --bleu:#102b50;
+  --or:#d6a943;
+  --fond:#f5f7fa;
+  --texte:#263445;
+  --blanc:#ffffff;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--fond);
+  color:var(--texte);
+  line-height:1.6;
+}
+
+header {
+  background:var(--bleu);
+  color:white;
+  padding:18px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:bold;
+  color:white;
+  text-decoration:none;
+}
+
+.logo span {
+  color:var(--or);
+}
+
+nav {
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+}
+
+.container {
+  width:92%;
+  max-width:1100px;
+  margin:35px auto;
+}
+
+h1 {
+  color:var(--bleu);
+  margin-bottom:8px;
+}
+
+.subtitle {
+  color:#667085;
+  margin-bottom:25px;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:1fr 330px;
+  gap:22px;
+  align-items:start;
+}
+
+.card {
+  background:white;
+  border-radius:12px;
+  padding:22px;
+  box-shadow:0 3px 15px rgba(0,0,0,.06);
+}
+
+.cart-item {
+  display:grid;
+  grid-template-columns:85px 1fr auto;
+  gap:15px;
+  align-items:center;
+  padding:17px 0;
+  border-bottom:1px solid #e8e8e8;
+}
+
+.cart-item img {
+  width:85px;
+  height:85px;
+  object-fit:contain;
+  background:#f5f5f5;
+  border-radius:8px;
+}
+
+.item-name {
+  font-weight:bold;
+  color:var(--bleu);
+}
+
+.item-price {
+  color:#a67b19;
+  font-weight:bold;
+}
+
+.quantity {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:9px;
+}
+
+.quantity button {
+  width:29px;
+  height:29px;
+  border:0;
+  border-radius:5px;
+  background:#e9eef5;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.remove {
+  color:#d32f2f;
+  border:0;
+  background:none;
+  cursor:pointer;
+  margin-top:7px;
+}
+
+.item-total {
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.summary h2 {
+  color:var(--bleu);
+  margin-bottom:18px;
+}
+
+.summary-line {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid #eee;
+}
+
+.grand-total {
+  font-size:19px;
+  font-weight:bold;
+  color:var(--bleu);
+  margin-top:12px;
+}
+
+button.primary {
+  background:var(--or);
+  color:#172b45;
+  border:0;
+  padding:13px;
+  width:100%;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:18px;
+}
+
+button.secondary {
+  background:var(--bleu);
+  color:white;
+  border:0;
+  padding:12px;
+  width:100%;
+  border-radius:7px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.empty {
+  text-align:center;
+  padding:45px 15px;
+}
+
+.empty h2 {
+  color:var(--bleu);
+  margin-bottom:10px;
+}
+
+.empty a {
+  display:inline-block;
+  margin-top:18px;
+  background:var(--or);
+  padding:12px 20px;
+  border-radius:7px;
+  text-decoration:none;
+  color:#172b45;
+  font-weight:bold;
+}
+
+footer {
+  background:var(--bleu);
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:50px;
+}
+
+footer span {
+  color:var(--or);
+}
+
+@media(max-width:760px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  .cart-item {
+    grid-template-columns:65px 1fr;
+  }
+
+  .cart-item img {
+    width:65px;
+    height:65px;
+  }
+
+  .item-total {
+    grid-column:2;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    ACHAT<span>PRO</span>
+  </a>
+
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="index.html#produits">Produits</a>
+    <a href="account.html">Mon compte</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<h1>Mon panier</h1>
+<p class="subtitle">
+  Vérifiez vos articles avant de continuer votre demande d'achat.
+</p>
+
+<div id="cartContent"></div>
+
+</main>
+
+<footer>
+  <p><strong>ACHAT<span>PRO</span></strong></p>
+  <p>Votre passerelle vers le shopping international.</p>
+  <p>© 2026 ACHATPRO. Tous droits réservés.</p>
+</footer>
+
+<script>
+const CART_KEY = "achatpro_cart";
+
+function getCart() {
+  try {
+    const data = JSON.parse(localStorage.getItem(CART_KEY));
+    return Array.isArray(data) ? data : [];
+  } catch(error) {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function money(value) {
+  return new Intl.NumberFormat("fr-FR", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  }).format(value) + " USD";
+}
+
+function renderCart() {
+  const cart = getCart();
+  const container = document.getElementById("cartContent");
+
+  if(cart.length === 0) {
+    container.innerHTML = `
+      <div class="card empty">
+        <h2>Votre panier est vide</h2>
+        <p>Vous n'avez pas encore ajouté de produits.</p>
+        <a href="index.html#produits">
+          Découvrir les produits
+        </a>
+      </div>
+    `;
+    return;
+  }
+
+  let subtotal = 0;
+
+  const products = cart.map((item,index) => {
+    const price = Number(item.price || 0);
+    const quantity = Math.max(1,Number(item.quantity || item.qty || 1));
+    const total = price * quantity;
+    subtotal += total;
+
+    const name = item.name || item.title || "Produit";
+    const image = item.image || item.img || "";
+
+    return `
+      <div class="cart-item">
+        <img
+          src="${escapeHTML(image)}"
+          alt="${escapeHTML(name)}"
+          onerror="this.style.visibility='hidden'"
+        >
+
+        <div>
+          <div class="item-name">${escapeHTML(name)}</div>
+          <div class="item-price">${money(price)}</div>
+
+          <div class="quantity">
+            <button onclick="changeQuantity(${index},-1)">−</button>
+            <span>${quantity}</span>
+            <button onclick="changeQuantity(${index},1)">+</button>
+          </div>
+
+          <button class="remove"
+            onclick="removeItem(${index})">
+            Supprimer
+          </button>
+        </div>
+
+        <div class="item-total">${money(total)}</div>
+      </div>
+    `;
+  }).join("");
+
+  container.innerHTML = `
+    <div class="layout">
+      <section class="card">
+        <h2>Articles sélectionnés</h2>
+        ${products}
+
+        <button class="secondary" onclick="clearCart()">
+          Vider le panier
+        </button>
+      </section>
+
+      <aside class="card summary">
+        <h2>Résumé de la commande</h2>
+
+        <div class="summary-line">
+          <span>Nombre d'articles</span>
+          <strong>${cart.reduce((s,p)=>s+Number(p.quantity||p.qty||1),0)}</strong>
+        </div>
+
+        <div class="summary-line">
+          <span>Sous-total</span>
+          <strong>${money(subtotal)}</strong>
+        </div>
+
+        <div class="summary-line">
+          <span>Transport</span>
+          <span>À confirmer</span>
+        </div>
+
+        <div class="summary-line grand-total">
+          <span>Total estimé</span>
+          <span>${money(subtotal)}</span>
+        </div>
+
+        <button class="primary" onclick="copyOrder()">
+          Préparer ma demande d'achat
+        </button>
+
+        <button class="secondary" onclick="window.location.href='index.html'">
+          Continuer mes achats
+        </button>
+      </aside>
+    </div>
+  `;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function changeQuantity(index,amount) {
+  const cart = getCart();
+  const current = Number(cart[index].quantity || cart[index].qty || 1);
+  const next = current + amount;
+
+  if(next < 1) return;
+
+  cart[index].quantity = next;
+  saveCart(cart);
+  renderCart();
+}
+
+function removeItem(index) {
+  const cart = getCart();
+  cart.splice(index,1);
+  saveCart(cart);
+  renderCart();
+}
+
+function clearCart() {
+  if(!confirm("Voulez-vous vraiment vider votre panier ?")) return;
+
+  saveCart([]);
+  renderCart();
+}
+
+async function copyOrder() {
+  const cart = getCart();
+
+  if(cart.length === 0) return;
+
+  let message = "DEMANDE D'ACHAT - ACHATPRO\n\n";
+  let total = 0;
+
+  cart.forEach(item => {
+    const quantity = Number(item.quantity || item.qty || 1);
+    const price = Number(item.price || 0);
+    const lineTotal = quantity * price;
+    total += lineTotal;
+
+    message +=
+      (item.name || item.title || "Produit") +
+      "\nQuantité : " + quantity +
+      "\nPrix unitaire : " + money(price) +
+      "\nTotal : " + money(lineTotal) +
+      "\n\n";
+  });
+
+  message += "TOTAL ESTIMÉ : " + money(total);
+  message += "\nTransport : à confirmer.";
+  message += "\n\nACHATPRO - Marché International du Shopping";
+
+  try {
+    await navigator.clipboard.writeText(message);
+    alert("Votre demande d'achat a été copiée. Vous pouvez la transmettre à ACHATPRO.");
+  } catch(error) {
+    prompt("Copiez votre demande d'achat :",message);
+  }
+}
+
+renderCart();
+</script>
+
+</body>
+</html>
