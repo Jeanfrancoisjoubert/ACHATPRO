@@ -249,7 +249,106 @@ Panier <span class="cart-count" id="cartCount">0</span>
 <div class="form-grid">
 <div class="form-group"><label for="customerName">Nom complet</label><input id="customerName" name="name" required maxlength="150" autocomplete="name" placeholder="Votre nom"></div>
 <div class="form-group"><label for="customerEmail">Adresse e-mail (facultatif)</label><input id="customerEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Votre e-mail"></div>
-<div class="form-group"><label for="destinationCountry">Pays de destination</label><select id="destinationCountry" name="country" required><option value="">Choisir un pays</option><option>Haïti</option><option>États-Unis</option><option>Autre</option></select></div>
+ 
+<div class="form-group">
+<label for="destinationSearch">Rechercher un pays de destination</label>
+<input type="search" id="destinationSearch" placeholder="Ex. Haïti, Canada, France..." autocomplete="off">
+
+<label for="destinationCountry">Pays de destination</label>
+<select id="destinationCountry" name="country" required>
+<option value="">Choisir un pays</option>
+</select>
+
+<small id="destinationCount" aria-live="polite"></small>
+<small style="display:block;color:#64736e;margin-top:5px;">
+Disponibilité, frais et délais de livraison à confirmer selon nos partenaires.
+</small>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+const codes = `
+AD AE AF AG AI AL AM AO AQ AR AS AT AU AW
+AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN
+BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH
+CI CK CL CM CN CO CR CU CV CW CX CY CZ DE
+DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ
+FK FM FO FR GA GB GD GE GF GG GH GI GL GM
+GN GP GQ GR GT GU GW GY HK HN HR HT HU ID
+IE IL IM IN IO IQ IR IS IT JE JM JO JP KE
+KG KH KI KM KN KP KR KW KY KZ LA LB LC LI
+LK LR LS LT LU LV LY MA MC MD ME MF MG MH
+MK ML MM MN MO MP MQ MR MS MT MU MV MW MX
+MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ
+OM PA PE PF PG PH PK PL PM PN PR PS PT PW
+PY QA RE RO RS RU RW SA SB SC SD SE SG SH
+SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ
+TC TD TG TH TJ TK TL TM TN TO TR TT TV TW
+TZ UA UG US UY UZ VA VC VE VG VI VN VU WF
+WS XK YE YT ZA ZM ZW AC TA
+`.trim().split(/\s+/);
+
+const names = new Intl.DisplayNames(
+["fr"], {type:"region"}
+);
+
+const countries = codes.map(code => ({
+code: code,
+name: names.of(code),
+flag: String.fromCodePoint(
+...code.split("").map(c => 127397 + c.charCodeAt(0))
+)
+})).sort((a,b) =>
+a.name.localeCompare(b.name,"fr")
+);
+
+const search = document.getElementById("destinationSearch");
+const select = document.getElementById("destinationCountry");
+const count = document.getElementById("destinationCount");
+
+function normalize(value) {
+return value.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.toLowerCase().trim();
+}
+
+function renderCountries() {
+const previous = select.value;
+const query = normalize(search.value);
+
+const filtered = countries.filter(country =>
+normalize(country.name).includes(query) ||
+country.code.toLowerCase() === query
+);
+
+select.replaceChildren(
+new Option("Choisir un pays","")
+);
+
+filtered.forEach(country => {
+select.add(new Option(
+country.flag + " " + country.name,
+country.name
+));
+});
+
+if (filtered.some(country => country.name === previous)) {
+select.value = previous;
+}
+
+count.textContent = filtered.length
++ " pays et territoires dans la liste.";
+
+}
+
+search.addEventListener("input",renderCountries);
+renderCountries();
+
+})();
+</script>
+
 <div class="form-group"><label for="requestCategory">Catégorie</label><select name="category" id="requestCategory"><option>Mode</option><option>Technologie</option><option>Maison</option><option>Beauté</option><option>Pharmacie autorisée</option><option>Autres</option></select></div>
 <div class="form-group full"><label for="requestedProduct">Nom ou lien du produit</label><input name="product" id="requestedProduct" required maxlength="2048" placeholder="Collez le lien ou le nom du produit"></div>
 <div class="form-group full"><label for="requestDetails">Informations supplémentaires</label><textarea name="details" id="requestDetails" maxlength="4000" placeholder="Quantité, taille, couleur et autres précisions..."></textarea></div>
