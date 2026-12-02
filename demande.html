@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Préparez votre demande d'achat international avec ACHATPRO Marketplace.">
+<title>Demander un achat | ACHATPRO</title>
+
+<style>
+:root{
+--green:#073b35;
+--green2:#087b50;
+--gold:#d6a83f;
+--light:#f4f7f5;
+--dark:#172b27;
+--gray:#64736e;
+--white:#ffffff;
+--border:#dce6df;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+font:16px/1.6 Arial,sans-serif;
+background:var(--light);
+color:var(--dark);
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+button,input,select,textarea{
+font:inherit;
+}
+
+.topbar{
+background:var(--green);
+color:white;
+text-align:center;
+padding:9px;
+font-size:12px;
+}
+
+header{
+background:white;
+padding:18px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+font-size:27px;
+font-weight:900;
+color:var(--green);
+}
+
+.logo span{
+color:var(--gold);
+}
+
+.logo small{
+display:block;
+font-size:9px;
+letter-spacing:2px;
+color:var(--gray);
+}
+
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.btn{
+display:inline-block;
+padding:11px 18px;
+border:0;
+border-radius:7px;
+font-weight:bold;
+text-align:center;
+cursor:pointer;
+}
+
+.btn-green{
+background:var(--green2);
+color:white;
+}
+
+.btn-gold{
+background:var(--gold);
+color:var(--green);
+}
+
+.btn-outline{
+border:1px solid var(--green);
+background:white;
+color:var(--green);
+}
+
+button:disabled{
+opacity:.65;
+cursor:not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+outline:3px solid var(--gold);
+outline-offset:3px;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+background:var(--green);
+color:white;
+padding:14px;
+font-size:14px;
+}
+
+main{
+flex:1;
+width:100%;
+max-width:1000px;
+margin:auto;
+padding:35px 5%;
+}
+
+.back{
+display:inline-block;
+color:var(--green2);
+font-weight:bold;
+margin-bottom:22px;
+}
+
+.heading{
+text-align:center;
+margin-bottom:25px;
+}
+
+.heading h1{
+color:var(--green);
+font-size:30px;
+}
+
+.heading p{
+color:var(--gray);
+}
+
+.panel{
+background:white;
+padding:28px;
+border:1px solid var(--border);
+border-radius:12px;
+box-shadow:0 4px 20px #00000008;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:18px;
+}
+
+.form-group{
+display:flex;
+flex-direction:column;
+gap:7px;
+min-width:0;
+}
+
+.full{
+grid-column:1/-1;
+}
+
+label{
+font-size:14px;
+font-weight:bold;
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+border:1px solid var(--border);
+border-radius:6px;
+background:white;
+color:var(--dark);
+}
+
+textarea{
+min-height:120px;
+resize:vertical;
+}
+
+small{
+font-size:12px;
+color:var(--gray);
+}
+
+.notice{
+padding:13px;
+margin-top:18px;
+background:#fff8e7;
+border-left:4px solid var(--gold);
+border-radius:5px;
+font-size:13px;
+}
+
+.status{
+padding:13px;
+margin-top:18px;
+background:#e7f5eb;
+color:var(--green);
+border-radius:7px;
+overflow-wrap:anywhere;
+}
+
+#draftGroup{
+margin-top:20px;
+}
+
+footer{
+background:var(--green);
+color:white;
+text-align:center;
+padding:25px;
+font-size:13px;
+}
+
+[hidden]{
+display:none!important;
+}
+
+@media(max-width:600px){
+header{
+justify-content:center;
+text-align:center;
+}
+.actions{
+justify-content:center;
+}
+.form-grid{
+grid-template-columns:1fr;
+}
+.full{
+grid-column:auto;
+}
+.panel{
+padding:18px;
+}
+.heading h1{
+font-size:25px;
+}
+nav{
+gap:15px;
+font-size:12px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+ACHATPRO — Votre passerelle vers le shopping international
+</div>
+
+<header>
+<a href="./index.html" class="logo">
+ACHAT<span>PRO</span>
+<small>MARCHÉ INTERNATIONAL DU SHOPPING</small>
+</a>
+
+<div class="actions">
+<a href="./account.html" class="btn btn-outline">Mon compte</a>
+<a href="./panier.html" class="btn btn-green">🛒 Panier</a>
+</div>
+</header>
+
+<nav>
+<a href="./index.html">Accueil</a>
+<a href="./index.html#produits">Produits</a>
+<a href="./demande.html" aria-current="page">Demander un achat</a>
+</nav>
+
+<main>
+
+<a class="back" href="./index.html#produits">
+← Retour au catalogue
+</a>
+
+<div class="heading">
+<h1>Demander un achat</h1>
+<p>Décrivez le produit que vous souhaitez acheter à l'international.</p>
+</div>
+
+<section class="panel">
+
+<form id="purchaseForm">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label for="customerName">Nom complet</label>
+<input id="customerName" name="name" required maxlength="150" autocomplete="name" placeholder="Votre nom">
+</div>
+
+<div class="form-group">
+<label for="customerEmail">Adresse e-mail (facultatif)</label>
+<input id="customerEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Votre e-mail">
+</div>
+
+<div class="form-group">
+<label for="destinationSearch">Rechercher un pays de destination</label>
+<input id="destinationSearch" type="search" autocomplete="off" placeholder="Ex. Haïti, Canada, France...">
+
+<label for="destinationCountry">Pays de destination</label>
+<select id="destinationCountry" name="country" required>
+<option value="">Choisir un pays</option>
+</select>
+
+<small id="destinationCount" aria-live="polite"></small>
+
+<small>
+Disponibilité, frais et délais de livraison à confirmer selon nos partenaires.
+</small>
+</div>
+
+<div class="form-group">
+<label for="requestCategory">Catégorie</label>
+<select id="requestCategory" name="category">
+<option>Mode</option>
+<option>Technologie</option>
+<option>Maison</option>
+<option>Beauté</option>
+<option>Pharmacie autorisée</option>
+<option>Autres</option>
+</select>
+</div>
+
+<div class="form-group full">
+<label for="requestedProduct">Nom ou lien du produit</label>
+<input id="requestedProduct" name="product" required maxlength="2048" placeholder="Collez le lien ou le nom du produit">
+</div>
+
+<div class="form-group full">
+<label for="requestDetails">Informations supplémentaires</label>
+<textarea id="requestDetails" name="details" maxlength="4000" placeholder="Quantité, taille, couleur, budget et autres précisions..."></textarea>
+</div>
+
+<div class="form-group full">
+<button type="submit" id="prepareRequestButton" class="btn btn-green" disabled>
+Préparer ma demande
+</button>
+</div>
+
+</div>
+</form>
+
+<noscript>
+<p>Activez JavaScript pour utiliser ce formulaire.</p>
+</noscript>
+
+<div class="status" id="formMessage" role="status" hidden></div>
+
+<div class="form-group" id="draftGroup" hidden>
+
+<label for="purchaseDraft">
+Votre demande préparée
+</label>
+
+<textarea id="purchaseDraft" rows="10" readonly></textarea>
+
+<button id="copyDraftButton" type="button" class="btn btn-gold">
+Copier ma demande
+</button>
+
+<div class="status" id="draftMessage" role="status" hidden></div>
+
+</div>
+
+<div class="notice">
+Cette version prépare une demande dans votre navigateur. Aucun envoi automatique ni aucune commande réelle ne sont effectués.
+</div>
+
+</section>
+</main>
+
+<footer>
+© 2026 ACHATPRO Marketplace<br>
+Marché International du Shopping
+</footer>
+
+<script>
+"use strict";
+
+const byId = id => document.getElementById(id);
+
+const codes = `
+AD AE AF AG AI AL AM AO AQ AR AS AT AU AW
+AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN
+BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH
+CI CK CL CM CN CO CR CU CV CW CX CY CZ DE
+DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ
+FK FM FO FR GA GB GD GE GF GG GH GI GL GM
+GN GP GQ GR GT GU GW GY HK HN HR HT HU ID
+IE IL IM IN IO IQ IR IS IT JE JM JO JP KE
+KG KH KI KM KN KP KR KW KY KZ LA LB LC LI
+LK LR LS LT LU LV LY MA MC MD ME MF MG MH
+MK ML MM MN MO MP MQ MR MS MT MU MV MW MX
+MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ
+OM PA PE PF PG PH PK PL PM PN PR PS PT PW
+PY QA RE RO RS RU RW SA SB SC SD SE SG SH
+SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ
+TC TD TG TH TJ TK TL TM TN TO TR TT TV TW
+TZ UA UG US UY UZ VA VC VE VG VI VN VU WF
+WS XK YE YT ZA ZM ZW AC TA
+`.trim().split(/\s+/);
+
+const regionNames = new Intl.DisplayNames(
+["fr"], {type:"region"}
+);
+
+const countries = codes.map(code => ({
+code,
+name:regionNames.of(code),
+flag:String.fromCodePoint(
+...code.split("").map(c =>
+127397+c.charCodeAt(0)
+)
+)
+})).sort((a,b)=>
+a.name.localeCompare(b.name,"fr")
+);
+
+const search = byId("destinationSearch");
+const select = byId("destinationCountry");
+const count = byId("destinationCount");
+
+function normalize(value){
+return value.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.toLowerCase().trim();
+}
+
+function renderCountries(){
+
+const previous = select.value;
+const query = normalize(search.value);
+
+const filtered = countries.filter(country =>
+normalize(country.name).includes(query) ||
+country.code.toLowerCase() === query
+);
+
+select.replaceChildren(
+new Option("Choisir un pays","")
+);
+
+filtered.forEach(country=>{
+select.add(new Option(
+country.flag+" "+country.name,
+country.name
+));
+});
+
+if(filtered.some(country=>country.name===previous)){
+select.value=previous;
+}
+
+count.textContent=filtered.length+
+" pays et territoires dans la liste.";
+
+}
+
+search.addEventListener("input",renderCountries);
+
+renderCountries();
+
+const params = new URLSearchParams(
+window.location.search
+);
+
+const product = params.get("product");
+const category = params.get("category");
+
+if(product){
+byId("requestedProduct").value=product.slice(0,2048);
+}
+
+const categorySelect=byId("requestCategory");
+
+if(category &&
+Array.from(categorySelect.options)
+.some(option=>option.value===category)){
+categorySelect.value=category;
+}
+
+function showMessage(id,message){
+const element=byId(id);
+element.textContent=message;
+element.hidden=!message;
+}
+
+function invalidateDraft(){
+byId("purchaseDraft").value="";
+byId("draftGroup").hidden=true;
+showMessage("formMessage","");
+showMessage("draftMessage","");
+}
+
+const form=byId("purchaseForm");
+
+form.addEventListener("input",invalidateDraft);
+form.addEventListener("change",invalidateDraft);
+
+form.addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const data=new FormData(form);
+
+const field=name=>
+String(data.get(name)||"").trim();
+
+if(!field("name")||
+!field("country")||
+!field("product")){
+
+invalidateDraft();
+
+showMessage("formMessage",
+"Veuillez renseigner votre nom, votre pays et le produit recherché.");
+
+return;
+}
+
+const lines=[
+"DEMANDE D'ACHAT - ACHATPRO",
+"Nom : "+field("name"),
+"E-mail : "+(field("email")||"Non renseigné"),
+"Destination : "+field("country"),
+"Catégorie : "+field("category"),
+"Produit ou lien : "+field("product"),
+"Précisions : "+(field("details")||"Aucune"),
+"Prix et transport : à confirmer."
+];
+
+byId("purchaseDraft").value=lines.join("\n");
+
+byId("draftGroup").hidden=false;
+
+showMessage("draftMessage","");
+
+showMessage("formMessage",
+"Votre demande est prête à copier. Aucune commande réelle n'a été envoyée.");
+
+});
+
+byId("copyDraftButton").addEventListener("click",async()=>{
+
+const draft=byId("purchaseDraft");
+const text=draft.value;
+
+if(!text)return;
+
+let copied=false;
+
+try{
+if(navigator.clipboard&&window.isSecureContext){
+await navigator.clipboard.writeText(text);
+copied=true;
+}
+}catch(error){
+copied=false;
+}
+
+if(draft.value!==text)return;
+
+if(!copied){
+draft.focus();
+draft.select();
+}
+
+showMessage("draftMessage",copied?
+"Demande copiée.":
+"Sélectionnez et copiez manuellement le texte de votre demande.");
+
+});
+
+byId("prepareRequestButton").disabled=false;
+</script>
+
+</body>
+</html>
