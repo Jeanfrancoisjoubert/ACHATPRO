@@ -1,482 +1,187 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Votre panier ACHATPRO - Marché International du Shopping">
+<meta name="achatpro-release" content="2026-12-02-panier-audit-v3">
 <title>Mon panier | ACHATPRO</title>
-
 <style>
-
-
-     
-:root {
-  --bleu: #073b35;
-  --or: #d6a83f;
-  --fond: #f4f7f5;
-  --texte: #172b27;
-  --blanc: #ffffff;
-}
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-body {
-  font-family:Arial,sans-serif;
-  background:var(--fond);
-  color:var(--texte);
-  line-height:1.6;
-}
-
-header {
-  background:var(--bleu);
-  color:white;
-  padding:18px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-}
-
-.logo {
-  font-size:25px;
-  font-weight:bold;
-  color:white;
-  text-decoration:none;
-}
-
-.logo span {
-  color:var(--or);
-}
-
-nav {
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-}
-
-nav a {
-  color:white;
-  text-decoration:none;
-}
-
-.container {
-  width:92%;
-  max-width:1100px;
-  margin:35px auto;
-}
-
-h1 {
-  color:var(--bleu);
-  margin-bottom:8px;
-}
-
-.subtitle {
-  color:#667085;
-  margin-bottom:25px;
-}
-
-.layout {
-  display:grid;
-  grid-template-columns:1fr 330px;
-  gap:22px;
-  align-items:start;
-}
-
-.card {
-  background:white;
-  border-radius:12px;
-  padding:22px;
-  box-shadow:0 3px 15px rgba(0,0,0,.06);
-}
-
-.cart-item {
-  display:grid;
-  grid-template-columns:85px 1fr auto;
-  gap:15px;
-  align-items:center;
-  padding:17px 0;
-  border-bottom:1px solid #e8e8e8;
-}
-
-.cart-item img {
-  width:85px;
-  height:85px;
-  object-fit:contain;
-  background:#f5f5f5;
-  border-radius:8px;
-}
-
-.item-name {
-  font-weight:bold;
-  color:var(--bleu);
-}
-
-.item-price {
-  color:#a67b19;
-  font-weight:bold;
-}
-
-.quantity {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-top:9px;
-}
-
-.quantity button {
-  width:29px;
-  height:29px;
-  border:0;
-  border-radius:5px;
-  background:#e9eef5;
-  cursor:pointer;
-  font-size:18px;
-}
-
-.remove {
-  color:#d32f2f;
-  border:0;
-  background:none;
-  cursor:pointer;
-  margin-top:7px;
-}
-
-.item-total {
-  font-weight:bold;
-  white-space:nowrap;
-}
-
-.summary h2 {
-  color:var(--bleu);
-  margin-bottom:18px;
-}
-
-.summary-line {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:12px 0;
-  border-bottom:1px solid #eee;
-}
-
-.grand-total {
-  font-size:19px;
-  font-weight:bold;
-  color:var(--bleu);
-  margin-top:12px;
-}
-
-button.primary {
-  background:var(--or);
-  color:#172b45;
-  border:0;
-  padding:13px;
-  width:100%;
-  border-radius:7px;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:18px;
-}
-
-button.secondary {
-  background:var(--bleu);
-  color:white;
-  border:0;
-  padding:12px;
-  width:100%;
-  border-radius:7px;
-  cursor:pointer;
-  margin-top:10px;
-}
-
-.empty {
-  text-align:center;
-  padding:45px 15px;
-}
-
-.empty h2 {
-  color:var(--bleu);
-  margin-bottom:10px;
-}
-
-.empty a {
-  display:inline-block;
-  margin-top:18px;
-  background:var(--or);
-  padding:12px 20px;
-  border-radius:7px;
-  text-decoration:none;
-  color:#172b45;
-  font-weight:bold;
-}
-
-footer {
-  background:var(--bleu);
-  color:white;
-  text-align:center;
-  padding:25px 15px;
-  margin-top:50px;
-}
-
-footer span {
-  color:var(--or);
-}
-
-@media(max-width:760px) {
-  .layout {
-    grid-template-columns:1fr;
-  }
-
-  .cart-item {
-    grid-template-columns:65px 1fr;
-  }
-
-  .cart-item img {
-    width:65px;
-    height:65px;
-  }
-
-  .item-total {
-    grid-column:2;
-  }
-}
+:root{--green:#073b35;--green2:#087b50;--gold:#d6a83f;--light:#f4f7f5;--dark:#172b27;--gray:#64736e;--white:#fff;--border:#dce6df}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;font:16px/1.6 Arial,sans-serif;background:var(--light);color:var(--dark)}
+a{color:inherit;text-decoration:none}button,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}.topbar{background:var(--green);color:white;text-align:center;padding:9px;font-size:13px}
+header{background:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+.logo{font-size:27px;font-weight:900;color:var(--green);line-height:1.25}.logo span{color:var(--gold)}.logo small{display:block;font-size:10px;letter-spacing:1.5px;color:var(--gray);margin-top:5px}
+.header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:7px;padding:11px 18px;font-weight:bold;text-align:center;line-height:1.4}.btn-green{background:var(--green2);color:white}.btn-gold{background:var(--gold);color:var(--green)}.btn-outline{background:white;color:var(--green);border-color:var(--green)}.icon{width:22px;height:22px;flex-shrink:0}.count{background:var(--gold);color:var(--green);padding:1px 8px;border-radius:999px;min-width:25px;text-align:center}
+nav{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;background:var(--green);color:white;padding:14px 5%;font-size:14px}nav a:hover{color:var(--gold)}
+main{flex:1;width:92%;max-width:1100px;margin:35px auto 50px}h1{font-size:clamp(28px,4vw,38px);color:var(--green)}h2{font-size:clamp(20px,3vw,24px);color:var(--green)}.subtitle{color:var(--gray);margin:8px 0 25px}
+.card{background:white;border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:0 4px 20px #073b3508;min-width:0}.empty{text-align:center;padding:45px 20px;display:flex;align-items:center;flex-direction:column;gap:12px}.empty p{color:var(--gray)}.empty .btn{margin-top:10px}.empty-icon{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:#edf5ef;color:var(--green)}.empty-icon svg{width:62px;height:62px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:22px;align-items:start}.cart-item{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--border);padding:18px 0}.item-name{font-weight:bold;color:var(--green);overflow-wrap:anywhere}.item-price{color:#805f16;font-weight:bold}.item-media{width:78px;height:78px;display:grid;place-items:center;background:#edf5ef;border-radius:9px;overflow:hidden;color:var(--green)}.item-media img{width:100%;height:100%;object-fit:contain}.item-media svg{width:34px;height:34px}.item-total{font-weight:bold;overflow-wrap:anywhere;text-align:right}.quantity{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0}.quantity button{width:40px;height:40px;background:#edf5ef;color:var(--green);border:1px solid var(--border);border-radius:7px;font-size:20px}.remove{background:none;color:#a32929;border:0;text-decoration:underline;padding:7px 0}.summary-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}.summary-line span:last-child,.summary-line strong{text-align:right;overflow-wrap:anywhere}.grand-total{font-size:18px;color:var(--green);font-weight:bold}.summary .btn{width:100%;margin-top:12px}.clear{margin-top:18px}.note{font-size:13px;color:var(--gray);margin-top:12px}.notice{margin:12px 0;padding:12px;border-left:4px solid var(--gold);background:#fff8e7;border-radius:6px;overflow-wrap:anywhere}.draft{margin-top:20px}.draft label{display:block;font-weight:bold;color:var(--green);margin-bottom:8px}.draft textarea{width:100%;min-height:190px;border:1px solid var(--border);border-radius:7px;padding:12px;color:var(--dark);resize:vertical}.draft .btn{margin-top:10px}.status{padding:12px;background:#edf5ef;border-radius:7px;margin:0 0 15px;overflow-wrap:anywhere}footer{background:var(--green);color:white;text-align:center;padding:25px 15px;font-size:14px}footer strong{font-size:19px}footer span{color:var(--gold)}footer p:last-child{color:#dce9e3;font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.cart-item{grid-template-columns:65px minmax(0,1fr)}.item-media{width:65px;height:65px}.item-total{grid-column:2;text-align:left}.card{padding:18px}.empty{padding:36px 15px}}
+@media(max-width:600px){header{justify-content:center;text-align:center}.header-actions{justify-content:center}nav{gap:14px;font-size:13px}main{margin:25px auto 35px}.logo small{letter-spacing:1px}.btn{padding:10px 14px}}
 </style>
 </head>
-
 <body>
-
+<div class="topbar">ACHATPRO — Votre passerelle vers le shopping international</div>
 <header>
-  <a href="index.html" class="logo">
-    ACHAT<span>PRO</span>
-  </a>
-
-  <nav>
-    <a href="index.html">Accueil</a>
-    <a href="index.html#produits">Produits</a>
-    <a href="account.html">Mon compte</a>
-  </nav>
+<a class="logo" href="index.html">ACHAT<span>PRO</span><small>MARCHÉ INTERNATIONAL DU SHOPPING</small></a>
+<div class="header-actions">
+<a class="btn btn-outline" href="account.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg>Mon compte</a>
+<a class="btn btn-green" href="panier.html" aria-current="page" id="cartLink"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Panier <span class="count" id="cartCount">0</span></a>
+</div>
 </header>
-
-<main class="container">
-
+<nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="index.html#categories">Catégories</a><a href="index.html#produits">Produits</a><a href="index.html#demande">Demander un achat</a></nav>
+<main>
 <h1>Mon panier</h1>
-<p class="subtitle">
-  Vérifiez vos articles avant de continuer votre demande d'achat.
-</p>
-
+<p class="subtitle">Vérifiez vos articles avant de continuer votre demande d'achat.</p>
+<div id="cartStatus" class="status" role="status" hidden></div>
 <div id="cartContent"></div>
-
+<noscript><p class="notice">Activez JavaScript pour consulter votre panier.</p></noscript>
+<section id="draftSection" class="card draft" hidden>
+<label for="orderDraft">Votre demande d'achat préparée</label><textarea id="orderDraft" readonly></textarea>
+<button class="btn btn-green" id="copyDraft" type="button">Copier ma demande</button>
+<p class="note" id="draftStatus" role="status">Aucune commande réelle n'a été envoyée.</p>
+</section>
 </main>
-
-<footer>
-  <p><strong>ACHAT<span>PRO</span></strong></p>
-  <p>Votre passerelle vers le shopping international.</p>
-  <p>© 2026 ACHATPRO. Tous droits réservés.</p>
-</footer>
-
+<footer><p><strong>ACHAT<span>PRO</span></strong></p><p>Votre passerelle vers le shopping international.</p><p>© 2026 ACHATPRO. Tous droits réservés.</p></footer>
 <script>
+"use strict";
+// Shared with index.html V3. Legacy keys are never modified.
 const CART_KEY = "achatpro_cart";
-
-function getCart() {
-  try {
-    const data = JSON.parse(localStorage.getItem(CART_KEY));
-    return Array.isArray(data) ? data : [];
-  } catch(error) {
-    return [];
+const byId = id => document.getElementById(id);
+const CART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><path d="M10 8l1 4m4-4v4m4-4-1 4" stroke="#d6a83f"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>';
+let snapshot = null;
+let cart = [];
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function button(text, cls, action) {
+  const node = el("button", cls, text); node.type = "button"; node.addEventListener("click", action); return node;
+}
+function link(text, href, cls) { const node = el("a", cls, text); node.href = href; return node; }
+function status(text) { const node = byId("cartStatus"); node.textContent = text; node.hidden = !text; }
+function hideDraft() { byId("draftSection").hidden = true; byId("orderDraft").value = ""; }
+function itemName(item) { return (item.name || item.title).trim(); }
+function quantity(item) { return Number(item.quantity ?? item.qty ?? 1); }
+function readCart() {
+  const raw = localStorage.getItem(CART_KEY);
+  const items = raw === null ? [] : JSON.parse(raw);
+  if (!Array.isArray(items)) throw new Error("Invalid cart");
+  let count = 0;
+  for (const item of items) {
+    if (!item || typeof item !== "object" || typeof (item.name || item.title) !== "string" || !itemName(item) || !Number.isSafeInteger(quantity(item)) || quantity(item) < 1) throw new Error("Invalid item");
+    count += quantity(item);
+    if (!Number.isSafeInteger(count)) throw new Error("Invalid count");
   }
+  return {raw, items, count};
 }
-
-function saveCart(cart) {
-  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+// Existing prices without a currency use the previous USD convention.
+// Missing, invalid or unsupported prices are never represented as zero.
+function priceInfo(item) {
+  const currency = String(item.currency ?? "USD").trim().toUpperCase();
+  const raw = item.price;
+  if (!["USD", "HTG"].includes(currency) || !(typeof raw === "number" || (typeof raw === "string" && raw.trim() !== ""))) return null;
+  const value = Number(raw);
+  const cents = Math.round(value * 100);
+  if (!Number.isFinite(value) || value < 0 || !Number.isSafeInteger(cents) || !Number.isSafeInteger(cents * quantity(item))) return null;
+  return {currency, cents, total: cents * quantity(item)};
 }
-
-function money(value) {
-  return new Intl.NumberFormat("fr-FR", {
-    minimumFractionDigits:2,
-    maximumFractionDigits:2
-  }).format(value) + " USD";
+function money(cents, currency) {
+  return new Intl.NumberFormat("fr-FR", {minimumFractionDigits:2, maximumFractionDigits:2}).format(cents / 100) + " " + currency;
 }
-
+function totals(items) {
+  const amounts = new Map(); let incomplete = false;
+  for (const item of items) {
+    const price = priceInfo(item);
+    if (!price) { incomplete = true; continue; }
+    const total = (amounts.get(price.currency) || 0) + price.total;
+    if (!Number.isSafeInteger(total)) { incomplete = true; continue; }
+    amounts.set(price.currency, total);
+  }
+  return !incomplete && amounts.size ? Array.from(amounts, ([currency, cents]) => money(cents, currency)).join(" + ") : "À confirmer";
+}
+function safeImage(value) {
+  if (typeof value !== "string" || !value.trim()) return null;
+  if (/^data:image\/(png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i.test(value)) return value;
+  try { const url = new URL(value, location.href); return ["https:", "http:"].includes(url.protocol) ? url.href : null; } catch (_) { return null; }
+}
+function media(item) {
+  const box = el("div", "item-media"); box.innerHTML = CART_ICON;
+  const src = safeImage(item.image || item.img);
+  if (src) { const image = el("img"); image.alt = itemName(item); image.referrerPolicy = "no-referrer"; image.addEventListener("load", () => box.replaceChildren(image)); image.addEventListener("error", () => {}); image.src = src; }
+  return box;
+}
+function emptyCard(error) {
+  const box = el("div", "card empty");
+  const icon = el("div", "empty-icon"); icon.innerHTML = CART_ICON;
+  box.append(icon, el("h2", "", error ? "Panier indisponible" : "Votre panier est vide"), el("p", "", error ? "Le contenu du panier ne peut pas être vérifié. Vos données n'ont pas été effacées." : "Vous n'avez pas encore ajouté de produits."));
+  if (error) box.append(button("Réessayer", "btn btn-outline", renderCart));
+  box.append(link("Découvrir les produits", "index.html#produits", "btn btn-gold")); return box;
+}
+function summaryLine(label, value, grand = false) {
+  const row = el("div", "summary-line" + (grand ? " grand-total" : "")); row.append(el("span", "", label), el("strong", "", value)); return row;
+}
 function renderCart() {
-  const cart = getCart();
-  const container = document.getElementById("cartContent");
-
-  if(cart.length === 0) {
-    container.innerHTML = `
-      <div class="card empty">
-        <h2>Votre panier est vide</h2>
-        <p>Vous n'avez pas encore ajouté de produits.</p>
-        <a href="index.html#produits">
-          Découvrir les produits
-        </a>
-      </div>
-    `;
-    return;
-  }
-
-  let subtotal = 0;
-
-  const products = cart.map((item,index) => {
-    const price = Number(item.price || 0);
-    const quantity = Math.max(1,Number(item.quantity || item.qty || 1));
-    const total = price * quantity;
-    subtotal += total;
-
-    const name = item.name || item.title || "Produit";
-    const image = item.image || item.img || "";
-
-    return `
-      <div class="cart-item">
-        <img
-          src="${escapeHTML(image)}"
-          alt="${escapeHTML(name)}"
-          onerror="this.style.visibility='hidden'"
-        >
-
-        <div>
-          <div class="item-name">${escapeHTML(name)}</div>
-          <div class="item-price">${money(price)}</div>
-
-          <div class="quantity">
-            <button onclick="changeQuantity(${index},-1)">−</button>
-            <span>${quantity}</span>
-            <button onclick="changeQuantity(${index},1)">+</button>
-          </div>
-
-          <button class="remove"
-            onclick="removeItem(${index})">
-            Supprimer
-          </button>
-        </div>
-
-        <div class="item-total">${money(total)}</div>
-      </div>
-    `;
-  }).join("");
-
-  container.innerHTML = `
-    <div class="layout">
-      <section class="card">
-        <h2>Articles sélectionnés</h2>
-        ${products}
-
-        <button class="secondary" onclick="clearCart()">
-          Vider le panier
-        </button>
-      </section>
-
-      <aside class="card summary">
-        <h2>Résumé de la commande</h2>
-
-        <div class="summary-line">
-          <span>Nombre d'articles</span>
-          <strong>${cart.reduce((s,p)=>s+Number(p.quantity||p.qty||1),0)}</strong>
-        </div>
-
-        <div class="summary-line">
-          <span>Sous-total</span>
-          <strong>${money(subtotal)}</strong>
-        </div>
-
-        <div class="summary-line">
-          <span>Transport</span>
-          <span>À confirmer</span>
-        </div>
-
-        <div class="summary-line grand-total">
-          <span>Total estimé</span>
-          <span>${money(subtotal)}</span>
-        </div>
-
-        <button class="primary" onclick="copyOrder()">
-          Préparer ma demande d'achat
-        </button>
-
-        <button class="secondary" onclick="window.location.href='index.html'">
-          Continuer mes achats
-        </button>
-      </aside>
-    </div>
-  `;
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
-
-function changeQuantity(index,amount) {
-  const cart = getCart();
-  const current = Number(cart[index].quantity || cart[index].qty || 1);
-  const next = current + amount;
-
-  if(next < 1) return;
-
-  cart[index].quantity = next;
-  saveCart(cart);
-  renderCart();
-}
-
-function removeItem(index) {
-  const cart = getCart();
-  cart.splice(index,1);
-  saveCart(cart);
-  renderCart();
-}
-
-function clearCart() {
-  if(!confirm("Voulez-vous vraiment vider votre panier ?")) return;
-
-  saveCart([]);
-  renderCart();
-}
-
-async function copyOrder() {
-  const cart = getCart();
-
-  if(cart.length === 0) return;
-
-  let message = "DEMANDE D'ACHAT - ACHATPRO\n\n";
-  let total = 0;
-
-  cart.forEach(item => {
-    const quantity = Number(item.quantity || item.qty || 1);
-    const price = Number(item.price || 0);
-    const lineTotal = quantity * price;
-    total += lineTotal;
-
-    message +=
-      (item.name || item.title || "Produit") +
-      "\nQuantité : " + quantity +
-      "\nPrix unitaire : " + money(price) +
-      "\nTotal : " + money(lineTotal) +
-      "\n\n";
+  hideDraft(); status("");
+  const content = byId("cartContent"); content.replaceChildren();
+  try { const data = readCart(); snapshot = data.raw; cart = data.items; byId("cartCount").textContent = String(data.count); byId("cartLink").setAttribute("aria-label", "Panier : " + data.count + " article(s)"); }
+  catch (_) { snapshot = null; cart = []; byId("cartCount").textContent = "?"; byId("cartLink").setAttribute("aria-label", "Panier : contenu non vérifié"); content.append(emptyCard(true)); return; }
+  if (!cart.length) { content.append(emptyCard(false)); return; }
+  const layout = el("div", "layout"); const items = el("section", "card"); items.append(el("h2", "", "Articles sélectionnés"));
+  cart.forEach((item, index) => {
+    const row = el("div", "cart-item"); const info = el("div"); const price = priceInfo(item); const qty = quantity(item);
+    info.append(el("div", "item-name", itemName(item)), el("div", "item-price", price ? money(price.cents, price.currency) : "Prix à confirmer"));
+    const controls = el("div", "quantity"); const minus = button("−", "", () => changeQuantity(index, -1)); const plus = button("+", "", () => changeQuantity(index, 1));
+    minus.disabled = qty <= 1; plus.disabled = qty >= Number.MAX_SAFE_INTEGER;
+    minus.setAttribute("aria-label", "Diminuer la quantité : " + itemName(item)); plus.setAttribute("aria-label", "Augmenter la quantité : " + itemName(item));
+    controls.append(minus, el("span", "", String(qty)), plus); info.append(controls, button("Supprimer", "remove", () => removeItem(index)));
+    row.append(media(item), info, el("div", "item-total", price ? money(price.total, price.currency) : "À confirmer")); items.append(row);
   });
-
-  message += "TOTAL ESTIMÉ : " + money(total);
-  message += "\nTransport : à confirmer.";
-  message += "\n\nACHATPRO - Marché International du Shopping";
-
-  try {
-    await navigator.clipboard.writeText(message);
-    alert("Votre demande d'achat a été copiée. Vous pouvez la transmettre à ACHATPRO.");
-  } catch(error) {
-    prompt("Copiez votre demande d'achat :",message);
-  }
+  items.append(button("Vider le panier", "btn btn-outline clear", clearCart));
+  const summary = el("aside", "card summary"); const subtotal = totals(cart);
+  summary.append(el("h2", "", "Résumé de la commande"), summaryLine("Nombre d'articles", byId("cartCount").textContent), summaryLine("Sous-total estimé", subtotal), summaryLine("Transport", "À confirmer"), summaryLine("Total final", "À confirmer", true), el("p", "note", "Les prix, la disponibilité et les frais de transport doivent être confirmés avant toute commande."), button("Préparer ma demande d'achat", "btn btn-gold", copyOrder), link("Continuer mes achats", "index.html#produits", "btn btn-green"));
+  layout.append(items, summary); content.append(layout);
 }
-
+function saveCart(next) {
+  try {
+    if (localStorage.getItem(CART_KEY) !== snapshot) { renderCart(); status("Votre panier a changé. Vérifiez son contenu avant de continuer."); return; }
+    let total = 0; for (const item of next) { total += quantity(item); if (!Number.isSafeInteger(total)) { status("La quantité maximale est atteinte."); return; } }
+    localStorage.setItem(CART_KEY, JSON.stringify(next)); renderCart();
+  } catch (_) { status("La modification n'a pas pu être enregistrée. Vérifiez votre navigateur et réessayez."); }
+}
+function changeQuantity(index, amount) {
+  if (!cart[index] || ![-1, 1].includes(amount)) return;
+  const next = quantity(cart[index]) + amount;
+  if (!Number.isSafeInteger(next) || next < 1) return;
+  const items = cart.map((item, i) => i === index ? {...item, quantity:next, qty:next} : item); saveCart(items);
+}
+function removeItem(index) { if (cart[index]) saveCart(cart.filter((_, i) => i !== index)); }
+function clearCart() { if (cart.length && confirm("Voulez-vous vraiment vider votre panier ?")) saveCart([]); }
+function copyOrder() {
+  if (!cart.length) return;
+  try { if (localStorage.getItem(CART_KEY) !== snapshot) { renderCart(); status("Votre panier a changé. Vérifiez son contenu avant de continuer."); return; } }
+  catch (_) { status("Le panier ne peut pas être vérifié."); return; }
+  const lines = ["DEMANDE D'ACHAT - ACHATPRO", ""];
+  for (const item of cart) { const price = priceInfo(item); lines.push(itemName(item), "Quantité : " + quantity(item), "Prix unitaire : " + (price ? money(price.cents, price.currency) : "À confirmer"), "Sous-total : " + (price ? money(price.total, price.currency) : "À confirmer"), ""); }
+  lines.push("SOUS-TOTAL ESTIMÉ : " + totals(cart), "Transport et total final : à confirmer.", "", "ACHATPRO - Marché International du Shopping");
+  byId("orderDraft").value = lines.join("\n"); byId("draftSection").hidden = false; byId("draftStatus").textContent = "Demande prête à copier. Aucune commande réelle n'a été envoyée."; byId("draftSection").scrollIntoView({block:"nearest"});
+}
+byId("copyDraft").addEventListener("click", async () => {
+  const draft = byId("orderDraft"); const value = draft.value; if (!value) return;
+  let copied = false; try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(value); copied = true; } } catch (_) {}
+  if (draft.value !== value) return;
+  if (!copied) { draft.focus(); draft.select(); }
+  byId("draftStatus").textContent = copied ? "Demande copiée. Aucun envoi automatique." : "Sélectionnez et copiez manuellement votre demande.";
+});
+window.addEventListener("storage", event => { if (event.key === CART_KEY || event.key === null) renderCart(); });
+window.addEventListener("pageshow", renderCart);
 renderCart();
 </script>
-
 </body>
 </html>
+
